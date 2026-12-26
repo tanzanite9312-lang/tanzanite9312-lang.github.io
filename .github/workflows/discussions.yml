@@ -1,0 +1,63 @@
+name: Update latest posts
+
+on:
+  schedule:
+    - cron: "23 * * * *"   # 매시간
+  discussion:
+    types: [created, edited, deleted, category_changed]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/discussions.yml"]
+
+permissions:
+  contents: write
+  discussions: read
+
+concurrency:
+  group: discussions-json
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch board categories (for links and the guestbook)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          owner="${GITHUB_REPOSITORY%/*}"; repo="${GITHUB_REPOSITORY#*/}"
+          gh api graphql -f owner="$owner" -f repo="$repo" -f query='
+            query($owner: String!, $repo: String!) {
+              repository(owner: $owner, name: $repo) {
+                id
+                discussionCategories(first: 25) { nodes { id name slug emoji isAnswerable } }
+              }
+            }' --jq '{repoId: .data.repository.id, categories: .data.repository.discussionCategories.nodes}' > data/categories.json
+      - name: Fetch recent "AI 정보" discussions
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          owner="${GITHUB_REPOSITORY%/*}"; repo="${GITHUB_REPOSITORY#*/}"
+          gh api graphql -f owner="$owner" -f repo="$repo" -f query='
+            query($owner: String!, $repo: String!) {
+              repository(owner: $owner, name: $repo) {
+                discussions(first: 30, orderBy: {field: CREATED_AT, direction: DESC}) {
+                  nodes { title url createdAt author { login } category { name } comments { totalCount } }
+                }
+              }
+            }' --jq '{updated: now | todate, items: [.data.repository.discussions.nodes[]
+                | select(.category.name | test("AI"))
+                | {title, url, createdAt, author: (.author.login // "알 수 없음"), category: .category.name, comments: .comments.totalCount}][:8]}' > data/discussions.json.new
+          # 글 목록이 바뀌었을 때만 커밋 (updated 시각만 바뀐 경우 제외)
+          if [ -f data/discussions.json ] && [ "$(jq -c .items data/discussions.json)" = "$(jq -c .items data/discussions.json.new)" ]; then
+            rm data/discussions.json.new; echo "no change"; exit 0
+          fi
+          mv data/discussions.json.new data/discussions.json
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/discussions.json data/categories.json
+          git diff --cached --quiet || { git commit -m "Update board data"; git push; }
