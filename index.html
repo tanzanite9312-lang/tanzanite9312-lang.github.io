@@ -68,6 +68,7 @@ footer{padding:32px 0 48px;color:var(--mute);font-size:14px;border-top:1px solid
   <a class="brand" href="#">AI 실습 라운지</a>
   <nav class="menu" aria-label="메뉴">
    <a href="#projects">프로젝트</a>
+   <a href="board.html">게시판</a>
    <a href="#news">AI 정보</a>
    <a href="#community">커뮤니티</a>
    <a href="#guide">이용 안내</a>
@@ -83,7 +84,7 @@ footer{padding:32px 0 48px;color:var(--mute);font-size:14px;border-top:1px solid
  <p>AI 실습 자료와 직접 만든 프로젝트를 모아 두었습니다. AI 소식을 공유하고, AI가 아니어도 궁금한 건 무엇이든 자유롭게 물어보세요.</p>
  <div class="cta">
   <a class="btn primary" href="#projects">프로젝트 둘러보기</a>
-  <a class="btn" href="https://github.com/tanzanite9312-lang/tanzanite9312-lang.github.io/discussions" data-community>게시판 가기</a>
+  <a class="btn" href="board.html">게시판 가기</a>
   <a class="btn kakao" href="__KAKAO_OPENCHAT__" data-kakao>오픈채팅 입장</a>
  </div>
 </div>
@@ -127,17 +128,17 @@ footer{padding:32px 0 48px;color:var(--mute);font-size:14px;border-top:1px solid
  <h2>AI 정보</h2>
  <p class="sub">게시판의 'AI 정보'에 올라온 최신 글입니다. 좋은 소식이나 써 본 도구 후기를 누구나 올릴 수 있어요.</p>
  <ul class="posts" id="posts"></ul>
- <p style="margin-top:14px"><a href="https://github.com/tanzanite9312-lang/tanzanite9312-lang.github.io/discussions" data-community>게시판에서 전체 보기 →</a></p>
+ <p style="margin-top:14px"><a href="board.html#c=ai">AI 정보 전체 보기 →</a></p>
 </section>
 
 <section id="community">
  <h2>커뮤니티</h2>
- <p class="sub">질문도, 정보도, 가벼운 이야기도 모두 게시판에서 나눠요. 글이 쌓이면 나중에 검색해 다시 볼 수 있습니다. 글쓰기는 GitHub 계정(무료)으로 로그인하면 됩니다.</p>
+ <p class="sub">질문도, 정보도, 가벼운 이야기도 모두 게시판에서 나눠요. 글이 쌓이면 나중에 검색해 다시 볼 수 있습니다. 글을 읽는 건 누구나, 글과 댓글 쓰기는 GitHub 계정(무료)으로 로그인하면 됩니다.</p>
  <div class="grid cats">
-  <a class="card" style="text-decoration:none;color:inherit" href="https://github.com/tanzanite9312-lang/tanzanite9312-lang.github.io/discussions" data-community data-cat="qa"><span class="emoji" aria-hidden="true">❓</span><h3>질문</h3><p>AI든 아니든 궁금한 것. 좋은 답변은 '답변 채택'으로 표시돼요.</p></a>
-  <a class="card" style="text-decoration:none;color:inherit" href="https://github.com/tanzanite9312-lang/tanzanite9312-lang.github.io/discussions" data-community data-cat="ai"><span class="emoji" aria-hidden="true">🤖</span><h3>AI 정보</h3><p>새 도구, 써 본 후기, 유용한 프롬프트와 자료</p></a>
-  <a class="card" style="text-decoration:none;color:inherit" href="https://github.com/tanzanite9312-lang/tanzanite9312-lang.github.io/discussions" data-community data-cat="free"><span class="emoji" aria-hidden="true">💬</span><h3>자유게시판</h3><p>주제 제한 없이 나누고 싶은 이야기</p></a>
-  <a class="card" style="text-decoration:none;color:inherit" href="https://github.com/tanzanite9312-lang/tanzanite9312-lang.github.io/discussions" data-community data-cat="show"><span class="emoji" aria-hidden="true">🛠️</span><h3>만든 것 자랑</h3><p>실습하며 만든 결과물, 프로젝트 피드백 요청</p></a>
+  <a class="card" style="text-decoration:none;color:inherit" href="board.html#c=qa"><span class="emoji" aria-hidden="true">❓</span><h3>질문</h3><p>AI든 아니든 궁금한 것. 좋은 답변은 '답변 채택'으로 표시돼요.</p></a>
+  <a class="card" style="text-decoration:none;color:inherit" href="board.html#c=ai"><span class="emoji" aria-hidden="true">🤖</span><h3>AI 정보</h3><p>새 도구, 써 본 후기, 유용한 프롬프트와 자료</p></a>
+  <a class="card" style="text-decoration:none;color:inherit" href="board.html#c=free"><span class="emoji" aria-hidden="true">💬</span><h3>자유게시판</h3><p>주제 제한 없이 나누고 싶은 이야기</p></a>
+  <a class="card" style="text-decoration:none;color:inherit" href="board.html#c=show"><span class="emoji" aria-hidden="true">🛠️</span><h3>만든 것 자랑</h3><p>실습하며 만든 결과물, 프로젝트 피드백 요청</p></a>
  </div>
  <div class="cta" style="margin-top:20px">
   <a class="btn kakao" href="__KAKAO_OPENCHAT__" data-kakao>카카오톡 오픈채팅 입장</a>
@@ -168,31 +169,29 @@ footer{padding:32px 0 48px;color:var(--mute);font-size:14px;border-top:1px solid
 <script>
 {
 const CFG={owner:'tanzanite9312-lang',repo:'tanzanite9312-lang.github.io',repoId:'',categoryId:'',kakao:'__KAKAO_OPENCHAT__'};
-const BOARD=`https://github.com/${CFG.owner}/${CFG.repo}/discussions`;
 const ready=v=>v&&!v.startsWith('__');
 // 아직 설정 안 된 버튼은 숨김
 if(!ready(CFG.kakao))document.querySelectorAll('[data-kakao]').forEach(a=>a.hidden=true);
-if(!ready(CFG.owner))document.querySelectorAll('[data-community]').forEach(a=>{a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.style.opacity=.55});
 // 테마
 const root=document.documentElement,btn=document.getElementById('theme');
 const cur=()=>root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
 const paint=()=>{btn.textContent=cur()==='dark'?'라이트 모드':'다크 모드'};
 btn.addEventListener('click',()=>{const t=cur()==='dark'?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('hub-theme',t)}catch(e){}paint();loadGiscus(true)});
 paint();
-// 최신 AI 정보 글 (GitHub Actions가 매시간 data/discussions.json을 갱신)
+// 최신 AI 정보 글 (GitHub Actions가 data/board.json을 갱신)
 const ul=document.getElementById('posts');
 const fmt=d=>new Date(d).toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric'});
-fetch('data/discussions.json',{cache:'no-store'}).then(r=>r.ok?r.json():{items:[]}).then(d=>{
- const items=(d.items||[]).slice(0,8);
- if(!items.length){ul.innerHTML='<li class="empty">아직 올라온 글이 없어요. 첫 글을 올려 주세요!</li>';return}
+fetch('data/board.json',{cache:'no-store'}).then(r=>r.ok?r.json():{items:[]}).then(d=>{
+ const items=(d.items||[]).filter(i=>/AI/.test(i.category)).slice(0,6);
+ if(!items.length){ul.innerHTML='<li class="empty">아직 올라온 글이 없어요. <a href="board.html#write=ai">첫 글을 올려 주세요!</a></li>';return}
  for(const it of items){
-  const li=document.createElement('li'),a=document.createElement('a');a.href=it.url;
+  const li=document.createElement('li'),a=document.createElement('a');a.href=`board.html#p=${it.number}`;
   const cat=document.createElement('span');cat.className='cat';cat.textContent=it.category;
   const t=document.createElement('b');t.textContent=it.title;
   const m=document.createElement('div');m.className='meta';m.textContent=`${it.author} · ${fmt(it.createdAt)} · 댓글 ${it.comments}`;
   a.append(cat,t,m);li.append(a);ul.append(li);
  }
-}).catch(()=>{ul.innerHTML='<li class="empty">글 목록을 불러오지 못했어요. 게시판에서 직접 확인해 주세요.</li>'});
+}).catch(()=>{ul.innerHTML='<li class="empty">글 목록을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</li>'});
 // 방명록 (giscus)
 function loadGiscus(reload){
  if(!ready(CFG.repoId)||!ready(CFG.categoryId))return;
@@ -202,11 +201,9 @@ function loadGiscus(reload){
  Object.entries({'data-repo':`${CFG.owner}/${CFG.repo}`,'data-repo-id':CFG.repoId,'data-category':'방명록','data-category-id':CFG.categoryId,'data-mapping':'specific','data-term':'방명록','data-strict':'1','data-reactions-enabled':'1','data-emit-metadata':'0','data-input-position':'top','data-theme':cur()==='dark'?'dark':'light','data-lang':'ko','data-loading':'lazy'}).forEach(([k,v])=>s.setAttribute(k,v));
  box.append(s);
 }
-// 게시판 카테고리 (GitHub Actions가 data/categories.json에 기록): 링크와 방명록 연결값
-const PICK={qa:c=>c.isAnswerable||/Q&A|질문/i.test(c.name),ai:c=>/AI/.test(c.name),free:c=>/General|자유/i.test(c.name),show:c=>/Show and tell|자랑/i.test(c.name)};
+// 방명록 연결값 (GitHub Actions가 data/categories.json에 기록)
 fetch('data/categories.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
  if(!d||!d.categories)return;
- document.querySelectorAll('[data-cat]').forEach(a=>{const c=d.categories.find(PICK[a.dataset.cat]);if(c)a.href=`${BOARD}/categories/${c.slug}`});
  const g=d.categories.find(c=>c.name==='방명록');
  if(d.repoId&&g){CFG.repoId=d.repoId;CFG.categoryId=g.id;loadGiscus(false)}
 }).catch(()=>{});

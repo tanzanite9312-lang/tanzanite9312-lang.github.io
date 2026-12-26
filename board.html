@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>게시판 · AI 실습 라운지</title>
+<meta name="description" content="질문, AI 정보, 자유로운 이야기를 나누는 AI 실습 라운지 게시판입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+ --bg:light-dark(#f7f5ef,#11161b);--card:light-dark(#ffffff,#1a2129);--ink:light-dark(#18222b,#e7edf2);--mute:light-dark(#5c6a75,#9aa8b3);
+ --line:light-dark(#e2ddd0,#2a343e);--accent:light-dark(#2f5bd3,#7aa2ff);--accent-bg:light-dark(#e8eefc,#1c2a4a);--warm:light-dark(#c2571a,#f0914f);
+ --ok:light-dark(#1f7a3f,#5fd08a);--ok-bg:light-dark(#e3f4e8,#173324);--code:light-dark(#f2f0ea,#0e1318)}
+:root[data-theme=dark]{color-scheme:dark}:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--accent)}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:16px;min-height:60px;max-width:1080px}
+.brand{font-weight:900;font-size:18px;color:var(--ink);text-decoration:none;flex:none}
+nav.menu{display:flex;gap:4px;flex:1;overflow-x:auto}
+nav.menu a{flex:none;color:var(--ink);text-decoration:none;font-size:14.5px;padding:6px 12px;border-radius:999px}
+nav.menu a:hover,nav.menu a[aria-current]{background:var(--accent-bg)}
+.theme{flex:none;font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:8px 16px;border-radius:10px;font:inherit;font-weight:700;font-size:15px;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.small{min-height:34px;padding:4px 12px;font-size:14px}
+main{padding:28px 0 56px}
+h1{font-size:clamp(24px,3.4vw,30px);margin:0;font-weight:900}
+.head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.head h1{flex:1}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px}
+.tabs a{flex:none;text-decoration:none;color:var(--ink);font-size:14.5px;font-weight:500;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px}
+.tabs a[aria-current]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:700}
+.tools{display:flex;gap:8px;margin-bottom:14px}
+.tools input{flex:1;font:inherit;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 12px;min-height:42px}
+.list{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.list li+li{border-top:1px solid var(--line)}
+.list a{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.list a:hover{background:var(--accent-bg)}
+.list .t{font-weight:700;overflow-wrap:anywhere}
+.list .m{grid-column:1;font-size:13px;color:var(--mute)}
+.list .c{grid-row:1/3;grid-column:2;align-self:center;text-align:center;font-size:12px;color:var(--mute);line-height:1.3;min-width:44px}
+.list .c b{display:block;font-size:17px;color:var(--ink)}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;margin-right:6px;vertical-align:2px;color:var(--accent);background:var(--accent-bg);white-space:nowrap}
+.badge.ok{color:var(--ok);background:var(--ok-bg)}
+.badge.pin{color:var(--warm);background:color-mix(in srgb,var(--warm) 14%,transparent)}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--mute);text-align:center}
+.more{display:flex;justify-content:center;margin-top:14px}
+.fresh{font-size:13px;color:var(--mute);margin-top:12px}
+/* 글 보기 */
+.back{display:inline-block;margin-bottom:14px;text-decoration:none;font-weight:700;font-size:15px}
+article.post{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 22px 26px}
+article.post h1{margin:6px 0 12px;overflow-wrap:anywhere}
+.who{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute);padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:18px;flex-wrap:wrap}
+.who img{width:32px;height:32px;border-radius:50%;background:var(--line)}
+.who b{color:var(--ink)}
+.who .gh{margin-left:auto;font-size:13px}
+.body{overflow-wrap:anywhere}
+.body img{max-width:100%;height:auto;border-radius:8px}
+.body pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:14px;line-height:1.55}
+.body code{background:var(--code);border-radius:5px;padding:1px 5px;font-size:.92em}
+.body pre code{background:none;padding:0}
+.body blockquote{margin:0 0 1em;padding:2px 14px;border-left:4px solid var(--line);color:var(--mute)}
+.body table{border-collapse:collapse;display:block;overflow-x:auto}
+.body th,.body td{border:1px solid var(--line);padding:6px 10px}
+.body h1,.body h2,.body h3{font-size:1.15em;margin:1.2em 0 .4em}
+.body>:first-child{margin-top:0}.body>:last-child{margin-bottom:0}
+.body .anchor,.body .octicon{display:none}
+h2.cm{font-size:19px;margin:30px 0 4px}
+.cm-sub{color:var(--mute);font-size:14px;margin:0 0 12px}
+.giscus-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+/* 글쓰기 */
+form.write{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:16px}
+form.write label{display:grid;gap:6px;font-weight:700;font-size:15px}
+form.write select,form.write input,form.write textarea{font:inherit;font-weight:400;font-size:15.5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 12px;width:100%}
+form.write textarea{min-height:260px;resize:vertical;line-height:1.6}
+.hint{font-weight:400;font-size:13.5px;color:var(--mute)}
+.steps{margin:0;padding:14px 16px 14px 34px;background:var(--accent-bg);border-radius:12px;font-size:14.5px}
+.steps li{margin:3px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.warn{color:var(--warm);font-size:14px}
+footer{padding:28px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:640px){nav.menu{display:none}article.post,form.write{padding:18px 16px 20px}.list a{padding:12px 14px}}
+</style>
+<script>try{const t=localStorage.getItem('hub-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="./">AI 실습 라운지</a>
+  <nav class="menu" aria-label="메뉴">
+   <a href="./#projects">프로젝트</a>
+   <a href="board.html" aria-current="page">게시판</a>
+   <a href="./#community">방명록</a>
+   <a href="./#guide">이용 안내</a>
+  </nav>
+  <button type="button" class="theme" id="theme">다크 모드</button>
+ </div>
+</header>
+
+<main class="wrap">
+
+<!-- 목록 -->
+<div id="v-list">
+ <div class="head">
+  <h1>게시판</h1>
+  <a class="btn primary" id="go-write" href="#write">✏️ 글쓰기</a>
+ </div>
+ <nav class="tabs" id="tabs" aria-label="게시판 분류"></nav>
+ <div class="tools"><input id="q" type="search" placeholder="제목·내용 검색" aria-label="검색"></div>
+ <ul class="list" id="list"></ul>
+ <div class="more"><button type="button" class="btn" id="more" hidden>더 보기</button></div>
+ <p class="fresh" id="fresh"></p>
+</div>
+
+<!-- 글 보기 -->
+<div id="v-post" hidden>
+ <a class="back" href="#" id="back">← 목록으로</a>
+ <article class="post" id="post"></article>
+ <h2 class="cm" id="cm-title">댓글</h2>
+ <p class="cm-sub">댓글은 GitHub 계정으로 로그인하면 바로 쓸 수 있어요. 처음 한 번만 로그인하면 됩니다.</p>
+ <div class="giscus-box" id="giscus"></div>
+</div>
+
+<!-- 글쓰기 -->
+<div id="v-write" hidden>
+ <a class="back" href="#">← 목록으로</a>
+ <div class="head"><h1>글쓰기</h1></div>
+ <form class="write" id="write">
+  <label>게시판
+   <select id="w-cat"></select>
+  </label>
+  <label>제목
+   <input id="w-title" maxlength="200" required placeholder="한눈에 알 수 있는 제목">
+  </label>
+  <label>내용 <span class="hint">마크다운을 쓸 수 있어요. 사진은 다음 화면에서 끌어다 놓으면 붙습니다.</span>
+   <textarea id="w-body" required></textarea>
+  </label>
+  <ol class="steps">
+   <li><b>등록하기</b>를 누르면 새 탭에 GitHub 등록 화면이 열려요. 쓴 내용이 이미 채워져 있습니다.</li>
+   <li>처음이면 GitHub 로그인(무료 가입)을 하고, 아래쪽 <b>Start discussion</b>을 누르면 끝.</li>
+   <li>1~2분 뒤 이 게시판에 글이 나타나요. 쓰던 내용은 이 브라우저에 임시 저장됩니다.</li>
+  </ol>
+  <p class="warn">API 키, 비밀번호, 개인정보는 올리지 마세요.</p>
+  <div class="row">
+   <button class="btn primary" type="submit">등록하기</button>
+   <button class="btn" type="button" id="w-clear">내용 지우기</button>
+   <span class="hint" id="w-msg"></span>
+  </div>
+ </form>
+</div>
+
+</main>
+
+<footer><div class="wrap">
+ <p>글과 댓글은 GitHub Discussions에 저장되며 GitHub 이용 약관을 따릅니다. 새 글과 댓글 수는 1~2분 안에 반영됩니다.</p>
+</div></footer>
+
+<script>
+{
+const OWNER='tanzanite9312-lang',REPO='tanzanite9312-lang.github.io';
+const GH=`https://github.com/${OWNER}/${REPO}/discussions`;
+const PER=20;
+const $=id=>document.getElementById(id);
+const root=document.documentElement,tbtn=$('theme');
+const cur=()=>root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+const paintTheme=()=>{tbtn.textContent=cur()==='dark'?'라이트 모드':'다크 모드'};
+tbtn.addEventListener('click',()=>{const t=cur()==='dark'?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('hub-theme',t)}catch(e){}paintTheme();
+ const f=document.querySelector('iframe.giscus-frame');if(f)f.contentWindow.postMessage({giscus:{setConfig:{theme:t}}},'https://giscus.app')});
+paintTheme();
+
+// 분류: GitHub 카테고리 이름 → 사이트 탭
+const KINDS=[
+ {key:'notice',label:'📢 공지',test:n=>/Announcement|공지/i.test(n)},
+ {key:'qa',label:'❓ 질문',test:n=>/Q&A|질문/i.test(n),write:true,
+  tpl:'**하려던 것**\n\n\n**일어난 일 (오류 메시지가 있으면 그대로)**\n\n\n**쓴 도구 / 기기**\n(예: Claude 앱, 휴대폰)\n'},
+ {key:'ai',label:'🤖 AI 정보',test:n=>/AI/.test(n),write:true,
+  tpl:'**무엇에 관한 정보인가요?**\n\n\n**내용**\n\n\n**출처 / 직접 써 본 결과**\n'},
+ {key:'free',label:'💬 자유',test:n=>/General|자유/i.test(n),write:true,tpl:''},
+ {key:'show',label:'🛠️ 만든 것 자랑',test:n=>/Show and tell|자랑/i.test(n),write:true,
+  tpl:'**무엇을 만들었나요?**\n\n\n**링크 / 화면**\n\n\n**받고 싶은 피드백**\n'},
+ {key:'ideas',label:'💡 아이디어',test:n=>/Ideas|아이디어/i.test(n)},
+ {key:'polls',label:'🗳️ 투표',test:n=>/Polls|투표/i.test(n)},
+];
+const kindOf=name=>KINDS.find(k=>k.test(name||''));
+const labelOf=name=>{const k=kindOf(name);return k?k.label.replace(/^\S+\s/,''):name};
+
+let DATA={items:[]},CATS={categories:[],repoId:''},shown=PER;
+const fmtDate=d=>new Date(d).toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric'});
+const ago=d=>{const s=(Date.now()-new Date(d))/1e3;if(s<3600)return`${Math.max(1,Math.floor(s/60))}분 전`;if(s<86400)return`${Math.floor(s/3600)}시간 전`;if(s<86400*7)return`${Math.floor(s/86400)}일 전`;return new Date(d).toLocaleDateString('ko-KR')};
+const TXT=new Map(),textOf=html=>{if(!TXT.has(html))TXT.set(html,new DOMParser().parseFromString(html||'','text/html').body.textContent||'');return TXT.get(html)};
+const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+
+// GitHub가 정리해 준 본문 HTML을 한 번 더 걸러서 표시
+function clean(html){
+ const doc=new DOMParser().parseFromString(`<div>${html}</div>`,'text/html'),box=doc.body.firstChild;
+ box.querySelectorAll('script,style,iframe,object,embed,form,input,button,link,meta').forEach(n=>n.remove());
+ box.querySelectorAll('*').forEach(n=>{for(const a of [...n.attributes]){const v=a.value.trim().toLowerCase();
+  if(a.name.startsWith('on')||((a.name==='href'||a.name==='src')&&/^(javascript|data|vbscript):/.test(v)&&!/^data:image\//.test(v)))n.removeAttribute(a.name)}});
+ box.querySelectorAll('a[href]').forEach(a=>{if(!a.getAttribute('href').startsWith('#')){a.target='_blank';a.rel='noopener noreferrer'}});
+ box.querySelectorAll('img').forEach(i=>{i.loading='lazy';i.removeAttribute('width');i.removeAttribute('height')});
+ return box;
+}
+
+// ── 라우팅: #c=qa  #p=12  #write=qa
+function route(){
+ const h=decodeURIComponent(location.hash.slice(1)),[k,v]=h.split('=');
+ $('v-list').hidden=$('v-post').hidden=$('v-write').hidden=true;
+ if(k==='p'&&v){showPost(+v)}
+ else if(k==='write'){showWrite(v)}
+ else{showList(k==='c'?v:'all')}
+ window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+
+// ── 목록
+let curKey='all';
+function showList(key){
+ $('v-list').hidden=false;document.title='게시판 · AI 실습 라운지';
+ if(key!==curKey){curKey=key;shown=PER}
+ const present=new Set(DATA.items.map(i=>kindOf(i.category)?.key));
+ const tabs=$('tabs');tabs.textContent='';
+ [{key:'all',label:'전체'},...KINDS.filter(k=>k.write||present.has(k.key))].forEach(k=>{
+  const a=el('a',{href:k.key==='all'?'#':`#c=${k.key}`,textContent:k.label});if(k.key===curKey)a.setAttribute('aria-current','true');tabs.append(a)});
+ $('go-write').href=KINDS.find(k=>k.key===curKey&&k.write)?`#write=${curKey}`:'#write';
+ renderList();
+}
+function renderList(){
+ const q=$('q').value.trim().toLowerCase();
+ let items=DATA.items.filter(i=>curKey==='all'||kindOf(i.category)?.key===curKey);
+ if(q)items=items.filter(i=>(i.title+' '+textOf(i.html)+' '+i.author).toLowerCase().includes(q));
+ items=[...items].sort((a,b)=>(b.pinned-a.pinned)||(new Date(b.createdAt)-new Date(a.createdAt)));
+ const ul=$('list');ul.textContent='';
+ if(!items.length){
+  ul.append(el('li',{className:'empty',textContent:q?'검색 결과가 없어요.':'아직 글이 없어요. 첫 글을 남겨 주세요!'}));
+  $('more').hidden=true;return;
+ }
+ for(const it of items.slice(0,shown)){
+  const t=el('div',{className:'t'});
+  if(it.pinned)t.append(el('span',{className:'badge pin',textContent:'고정'}));
+  if(curKey==='all')t.append(el('span',{className:'badge',textContent:labelOf(it.category)}));
+  if(it.answered)t.append(el('span',{className:'badge ok',textContent:'해결'}));
+  t.append(it.title);
+  const m=el('div',{className:'m',textContent:`${it.author} · ${ago(it.createdAt)}`});
+  const c=el('div',{className:'c'},el('b',{textContent:it.comments}),'댓글');
+  ul.append(el('li',{},el('a',{href:`#p=${it.number}`},t,m,c)));
+ }
+ $('more').hidden=items.length<=shown;
+}
+$('q').addEventListener('input',()=>{shown=PER;renderList()});
+$('more').addEventListener('click',()=>{shown+=PER;renderList()});
+
+// ── 글 보기
+function showPost(n){
+ $('v-post').hidden=false;
+ const it=DATA.items.find(i=>i.number===n),box=$('post');box.textContent='';
+ const k=it&&kindOf(it.category);$('back').href=k?`#c=${k.key}`:'#';
+ if(!it){
+  box.append(el('p',{textContent:'이 글이 아직 게시판에 반영되지 않았거나 지워졌어요. 새 글은 1~2분 뒤에 나타납니다.'}),
+   el('a',{href:`${GH}/${n}`,target:'_blank',rel:'noopener',textContent:'GitHub에서 바로 보기 ↗'}));
+ }else{
+  document.title=`${it.title} · AI 실습 라운지`;
+  const badges=el('div');
+  badges.append(el('span',{className:'badge',textContent:labelOf(it.category)}));
+  if(it.answered)badges.append(el('span',{className:'badge ok',textContent:'해결'}));
+  const who=el('div',{className:'who'});
+  if(it.avatar)who.append(el('img',{src:it.avatar+(it.avatar.includes('?')?'&':'?')+'s=64',alt:''}));
+  who.append(el('span',{},el('b',{textContent:it.author}),` · ${fmtDate(it.createdAt)}`),
+   el('a',{className:'gh',href:it.url,target:'_blank',rel:'noopener',textContent:'수정·삭제는 GitHub에서 ↗'}));
+  const body=el('div',{className:'body'});body.append(clean(it.html||'<p>(내용 없음)</p>'));
+  box.append(badges,el('h1',{textContent:it.title}),who,body);
+  $('cm-title').textContent=`댓글 ${it.comments}`;
+ }
+ loadComments(n);
+}
+function loadComments(n){
+ const g=$('giscus');g.textContent='';
+ if(!CATS.repoId){g.append(el('div',{className:'empty',textContent:'댓글을 불러오는 중이에요.'}));return}
+ const s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
+ Object.entries({'data-repo':`${OWNER}/${REPO}`,'data-repo-id':CATS.repoId,'data-mapping':'number','data-term':String(n),
+  'data-reactions-enabled':'1','data-emit-metadata':'0','data-input-position':'bottom','data-theme':cur(),'data-lang':'ko','data-loading':'lazy'})
+  .forEach(([k,v])=>s.setAttribute(k,v));
+ g.append(s);
+}
+
+// ── 글쓰기 (GitHub 등록 화면을 내용이 채워진 채로 열기)
+const DRAFT='hub-draft';
+function showWrite(key){
+ $('v-write').hidden=false;document.title='글쓰기 · AI 실습 라운지';
+ const sel=$('w-cat');sel.textContent='';
+ for(const k of KINDS.filter(k=>k.write)){
+  const c=CATS.categories.find(c=>k.test(c.name));if(!c)continue;
+  sel.append(el('option',{value:k.key,textContent:k.label}));
+ }
+ let d={};try{d=JSON.parse(localStorage.getItem(DRAFT)||'{}')}catch(e){}
+ sel.value=key&&[...sel.options].some(o=>o.value===key)?key:(d.cat||sel.options[0]?.value||'');
+ $('w-title').value=d.title||'';
+ $('w-body').value=d.body||(KINDS.find(k=>k.key===sel.value)?.tpl||'');
+ $('w-msg').textContent='';
+}
+const saveDraft=()=>{try{localStorage.setItem(DRAFT,JSON.stringify({cat:$('w-cat').value,title:$('w-title').value,body:$('w-body').value}))}catch(e){}};
+$('w-title').addEventListener('input',saveDraft);$('w-body').addEventListener('input',saveDraft);
+$('w-cat').addEventListener('change',()=>{
+ // 양식을 그대로 둔 상태라면 새 분류의 양식으로 바꿔 줌
+ const body=$('w-body').value.trim();
+ if(!body||KINDS.some(k=>k.tpl&&k.tpl.trim()===body))$('w-body').value=KINDS.find(k=>k.key===$('w-cat').value)?.tpl||'';
+ saveDraft();
+});
+$('w-clear').addEventListener('click',()=>{try{localStorage.removeItem(DRAFT)}catch(e){}$('w-title').value='';$('w-body').value=KINDS.find(k=>k.key===$('w-cat').value)?.tpl||''});
+$('write').addEventListener('submit',e=>{
+ e.preventDefault();saveDraft();
+ const k=KINDS.find(k=>k.key===$('w-cat').value),c=k&&CATS.categories.find(c=>k.test(c.name));
+ const p=new URLSearchParams({title:$('w-title').value.trim(),body:$('w-body').value});
+ if(c)p.set('category',c.slug);
+ const url=`${GH}/new?${p}`;
+ if(url.length>7500){$('w-msg').textContent='내용이 길어서 일부가 잘릴 수 있어요. 등록 화면에서 나머지를 붙여 넣어 주세요.'}
+ else $('w-msg').textContent='새 탭에서 Start discussion을 누르면 등록돼요.';
+ window.open(url,'_blank','noopener');
+});
+
+// ── 데이터 불러오기 (GitHub Actions가 data/board.json을 갱신)
+Promise.all([
+ fetch('data/board.json',{cache:'no-store'}).then(r=>r.ok?r.json():{items:[]}).catch(()=>({items:[],error:1})),
+ fetch('data/categories.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({})),
+]).then(([b,c])=>{
+ DATA=b&&b.items?b:{items:[]};CATS={categories:c.categories||[],repoId:c.repoId||''};
+ $('fresh').textContent=DATA.error?'글 목록을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.':
+  '새 글과 댓글 수는 1~2분 안에 반영돼요. 바로 안 보이면 새로고침해 주세요.';
+ route();
+});
+}
+</script>
+</body>
+</html>
