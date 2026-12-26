@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- 이 파일은 scripts/build_projects.py 가 content/projects/apartment.yml 로 만듭니다. 직접 고치지 말고 yml을 고쳐 주세요. -->
 <title>전국 아파트 매매 실거래가 · AI 실습 라운지</title>
 <meta name="description" content="국토교통부 실거래가 공개 자료로 만든 대시보드. 시도에서 단지까지 들어가며 가격 흐름과 신고가, 단지 위치를 지도에서 봅니다.">
 <link rel="canonical" href="https://tanzanite9312-lang.github.io/projects/apartment.html">
@@ -11,7 +12,7 @@
 <meta property="og:title" content="전국 아파트 매매 실거래가">
 <meta property="og:description" content="국토교통부 실거래가 공개 자료로 만든 대시보드. 시도에서 단지까지 들어가며 가격 흐름과 신고가, 단지 위치를 지도에서 봅니다.">
 <meta property="og:url" content="https://tanzanite9312-lang.github.io/projects/apartment.html">
-<meta property="og:image" content="https://tanzanite9312-lang.github.io/assets/og-apt.jpg">
+<meta property="og:image" content="https://tanzanite9312-lang.github.io/assets/og-apartment.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -34,19 +35,14 @@
 <div class="cta"><a class="btn primary" href="https://tanzanite9312-lang.github.io/seoul-apt-dashboard/">대시보드 열기 ↗</a><a class="btn" href="https://github.com/tanzanite9312-lang/seoul-apt-dashboard">코드 보기</a></div>
 <dl class="facts"><div><dt>시작</dt><dd>2026년 12월</dd></div><div><dt>범위</dt><dd>전국 16개 시도 · 256개 시군구</dd></div><div><dt>기간</dt><dd>2024년 1월 ~ 지난달 계약</dd></div><div><dt>갱신</dt><dd>매월 자동</dd></div></dl>
 <figure class="shots">
- <img src="../assets/shot-apt-pc.webp" width="1600" height="1000" alt="전국 아파트 매매 실거래가 데스크톱 화면">
- <img src="../assets/shot-apt-m.webp" width="780" height="1560" alt="전국 아파트 매매 실거래가 휴대폰 화면">
+ <img src="../assets/shot-apartment-pc.webp" width="1600" height="1000" alt="전국 아파트 매매 실거래가 데스크톱 화면">
+ <img src="../assets/shot-apartment-m.webp" width="780" height="1560" alt="전국 아파트 매매 실거래가 휴대폰 화면">
  <figcaption>데스크톱과 휴대폰에서 본 첫 화면</figcaption>
 </figure>
-<section><h2>왜 만들었나</h2><p>SVP(Samsung Value Program)에서 증권사에 계신 형님을 만났습니다. 앞으로도 인연을 계속 이어가고 싶은 마음에 일을 도와드리면서 시작한 프로젝트입니다.</p>
-<p>실거래가는 누구나 볼 수 있는 공개 자료지만 표로 흩어져 있어서 지역 시세 흐름을 한눈에 보기 어렵습니다. 평균이나 중위가만 보면 그 달에 어떤 단지가 많이 거래됐느냐에 따라 숫자가 출렁이기도 하고요. 그래서 <b>같은 단지 · 같은 평형끼리 비교하면 어떻게 보일까?</b>라는 질문을 중심에 두고 만들었습니다.</p>
-<p class="note">여기 공개된 것은 초기 버전입니다. 지금 형님이 운영하는 버전에는 본인만의 관점과 기능이 더해져 있습니다.</p></section>
-<section><h2>AI와 어떻게 만들었나</h2>
-<p>코드를 직접 짜기보다 <b>Claude Code와 대화하며</b> 만들었습니다. 무엇을 보고 싶은지 말하고, 결과를 확인하고, 이상한 점을 짚어 고치는 과정을 반복했습니다.</p>
-<ol class="flow"><li><b>서울 25개 구로 시작</b>공공데이터포털 API로 2024년 이후 거래를 모으고, 어떤 화면이 필요한지 AI와 대화하며 정했습니다.</li><li><b>숫자의 기준 정하기</b>해제 거래 · 직거래 · 대량 거래를 어떻게 다룰지, 신고가를 무엇으로 볼지, 동일 단지 지수를 어떻게 계산할지 하나씩 따져 보고 기준표로 남겼습니다.</li><li><b>지도 얹기</b>법정동 경계 지도를 칠하고, 카카오 로컬 API로 단지 위치를 찾아 배경지도 위에 단지마다 원을 찍었습니다.</li><li><b>전국으로 넓히기</b>시도 선택과 시군구 경계를 더하고, 최근 바뀐 행정구역 코드를 확인해 반영했습니다.</li><li><b>매월 자동 갱신</b>GitHub Actions가 매달 새 거래를 받아 데이터를 다시 만들고 사이트에 올립니다.</li></ol></section>
+<section><h2>왜 만들었나</h2><p>SVP(Samsung Value Program)에서 증권사에 계신 형님을 만났습니다. 앞으로도 인연을 계속 이어가고 싶은 마음에 일을 도와드리면서 시작한 프로젝트입니다.</p><p>실거래가는 누구나 볼 수 있는 공개 자료지만 표로 흩어져 있어서 지역 시세 흐름을 한눈에 보기 어렵습니다. 평균이나 중위가만 보면 그 달에 어떤 단지가 많이 거래됐느냐에 따라 숫자가 출렁이기도 하고요. 그래서 <b>같은 단지 · 같은 평형끼리 비교하면 어떻게 보일까?</b>라는 질문을 중심에 두고 만들었습니다.</p><p class="note">여기 공개된 것은 초기 버전입니다. 지금 형님이 운영하는 버전에는 본인만의 관점과 기능이 더해져 있습니다.</p></section>
+<section><h2>AI와 어떻게 만들었나</h2><p>코드를 직접 짜기보다 <b>Claude Code와 대화하며</b> 만들었습니다. 무엇을 보고 싶은지 말하고, 결과를 확인하고, 이상한 점을 짚어 고치는 과정을 반복했습니다.</p><ol class="flow"><li><b>서울 25개 구로 시작</b>공공데이터포털 API로 2024년 이후 거래를 모으고, 어떤 화면이 필요한지 AI와 대화하며 정했습니다.</li><li><b>숫자의 기준 정하기</b>해제 거래 · 직거래 · 대량 거래를 어떻게 다룰지, 신고가를 무엇으로 볼지, 동일 단지 지수를 어떻게 계산할지 하나씩 따져 보고 기준표로 남겼습니다.</li><li><b>지도 얹기</b>법정동 경계 지도를 칠하고, 카카오 로컬 API로 단지 위치를 찾아 배경지도 위에 단지마다 원을 찍었습니다.</li><li><b>전국으로 넓히기</b>시도 선택과 시군구 경계를 더하고, 최근 바뀐 행정구역 코드를 확인해 반영했습니다.</li><li><b>매월 자동 갱신</b>GitHub Actions가 매달 새 거래를 받아 데이터를 다시 만들고 사이트에 올립니다.</li></ol></section>
 <section><h2>할 수 있는 것</h2><ul class="points"><li><b>동일 단지 · 평형 가격 지수</b>를 단순 중위가와 나란히 보여 줘서 착시를 드러냅니다</li><li><b>신고가</b>: 같은 단지 · 평형의 최고가를 새로 쓴 거래와 그 비중</li><li><b>지역 지도 · 단지 지도</b>: 누르면 그 지역, 그 단지로 좁혀 들어갑니다</li><li><b>단지 상세</b>: 평형별 요약표와 거래 하나하나를 찍은 산점도</li><li>모든 조건이 주소에 담겨 <b>링크로 공유</b>, CSV로 내보내기</li></ul></section>
 <section><h2>만들면서 부딪힌 문제</h2><div class="lesson"><div><b>옛 행정구역 코드로 물으면 0건</b>실거래 API는 과거 달도 지금 코드로만 돌려줍니다. 바뀐 지역을 하나하나 확인해 코드표에 반영했습니다.</div><div><b>주소로 찾은 위치가 엉뚱할 때</b>단지 이름으로 찾은 점이 자기 동네 경계에서 1.5km 넘게 떨어지면 버리는 검증 규칙을 두었습니다.</div><div><b>최근 1~2개월은 덜 들어온다</b>신고 기한이 계약 후 30일이라 마지막 분기는 그래프에 * 표시를 붙였습니다.</div><div><b>계산이 맞는지 두 번 확인</b>파이썬으로 미리 계산한 요약과 브라우저가 원본 거래로 다시 계산한 값이 같은지 비교했습니다.</div></div></section>
-
 <div class="ask"><p>이 프로젝트에 대해 궁금한 점이나 보고 싶은 기능이 있으면 게시판에 남겨 주세요.</p><a class="btn primary" href="../board.html#write=qa">질문 남기기</a></div>
 <section><h2>다른 프로젝트</h2><div class="others"><a href="workbook.html"><b>앱으로 따라 하는 AI 에이전트 만들기</b><small>AI 실습 · 교육 자료</small></a><a href="kosdaq.html"><b>코스닥 신규상장 첫날 주가</b><small>데이터 · 주식 · 리포트</small></a></div></section>
 </main>
