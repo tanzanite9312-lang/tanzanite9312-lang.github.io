@@ -66,6 +66,13 @@ h2{font-size:clamp(24px,3vw,30px);margin:0 0 6px;font-weight:900}
 .giscus-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:20px}
 ul.rules{margin:0;padding-left:20px}
 ul.rules li{margin:6px 0}
+.about{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+.about p{margin:0 0 14px}
+.about .vals{display:grid;gap:10px}
+.about .vals div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.about .vals b{display:block}
+.about .vals span{font-size:14.5px;color:var(--mute)}
+@media(max-width:720px){.about{grid-template-columns:1fr}}
 footer{padding:32px 0 48px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 @media(max-width:640px){nav.menu{display:none}.hero{padding:40px 0 28px}}
 </style>
@@ -78,6 +85,7 @@ footer{padding:32px 0 48px;color:var(--mute);font-size:14px;border-top:1px solid
   <a class="brand" href="#">AI 실습 라운지</a>
   <nav class="menu" aria-label="메뉴">
    <a href="#projects">프로젝트</a>
+   <a href="#about">소개</a>
    <a href="board.html">게시판</a>
    <a href="#news">AI 정보</a>
    <a href="#community">커뮤니티</a>
@@ -98,6 +106,22 @@ footer{padding:32px 0 48px;color:var(--mute);font-size:14px;border-top:1px solid
   <a class="btn kakao" href="__KAKAO_OPENCHAT__" data-kakao>오픈채팅 입장</a>
  </div>
 </div>
+
+<section id="about">
+ <h2>만든 사람</h2>
+ <div class="about">
+  <div>
+   <p>짬이 날 때마다 AI와 함께 무언가를 만들어 보는 사람입니다. AI와 대화하며 떠오른 아이디어를 실제로 쓰이는 결과물로 바꿔 보고 있습니다.</p>
+   <p>프로젝트는 대부분 사람에게서 시작했습니다. SVP(Samsung Value Program)에서 여러 계열사 분들을 만나며 AI 도구 이야기가 도움이 되겠다는 생각에 교육 자료를 만들었고, 그곳에서 만난 형님을 도와드리며 데이터 대시보드를 만들었습니다. 관심 있는 주제는 직접 데이터를 모아 들여다보기도 합니다.</p>
+   <p>이 사이트는 그렇게 만든 것들을 모아 두는 팜플렛입니다. 궁금한 점은 <a href="board.html">게시판</a>에, 반가운 인사는 <a href="#community">방명록</a>에 남겨 주세요.</p>
+  </div>
+  <div class="vals">
+   <div><b>🤝 사람에게서 시작</b><span>만난 사람에게 도움이 될 것을 만듭니다</span></div>
+   <div><b>🤖 AI와 함께 만들기</b><span>대화하며 만들고, 확인하고, 고칩니다</span></div>
+   <div><b>📂 만든 것은 나누기</b><span>과정과 결과를 공개해 함께 봅니다</span></div>
+  </div>
+ </div>
+</section>
 
 <section id="projects">
  <h2>프로젝트</h2>
